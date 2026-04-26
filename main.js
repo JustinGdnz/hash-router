@@ -14,6 +14,11 @@ function tag(name, ...children) {
     return this;
   }
 
+  element.$onclick = function (event) {
+    this.onclick = event;
+    return this;
+  }
+
   return element;
 }
 
@@ -41,11 +46,24 @@ const r = router({
     tag("div", "Welcome!"),
     tag("div",
       tag("a", "click me").$att("href", "#/about")
+    ),
+    tag("div",
+      tag("a", "secret").$att("href", "#/secret")
     )
   ),
   "/about": tag("div",
     tag("h1", "About"),
     tag("div", "UrMom"),
+    tag("div",
+      tag("a", "home").$att("href", "#/")
+    )
+  ),
+  "/secret": tag("div",
+    tag("h1", "You found a secret!"),
+    tag("div", "You must keep it a secret tho"),
+    tag("button", "click me for the secret").$onclick(() => {
+      alert("UrMrG (iykyk)")
+    }),
     tag("div",
       tag("a", "home").$att("href", "#/")
     )
