@@ -12,4 +12,17 @@ function tag(name, ...children) {
   return element;
 }
 
-entry.appendChild(tag("h1", "Hello World!"));
+const router = {
+  "/": tag("div",
+    tag("h1", "Hello World!"),
+    tag("div", "Welcome!"),
+    tag("div",
+      tag("a", "click me")
+    )
+  ),
+  "/about": tag("div",
+    tag("h1", "About")
+  )
+}
+
+entry.appendChild(router["/"]);
