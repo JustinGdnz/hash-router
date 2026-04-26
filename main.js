@@ -17,14 +17,25 @@ function tag(name, ...children) {
   return element;
 }
 
-window.addEventListener("hashchange", () => {
-  let location = document.location.hash.split("#")[1];
-  if (!location)
-    location = "/"
-  alert("Redirecting to " + location);
-})
+function router(routes) {
+  const base = tag("div");
 
-const router = {
+  function redirect() {
+    let location = document.location.hash.split("#")[1];
+
+    if (!location)
+      location = "/";
+
+    base.replaceChildren(routes[location]);
+  }
+
+  redirect();
+  window.addEventListener("hashchange", redirect);
+  return base;
+}
+
+
+const r = router({
   "/": tag("div",
     tag("h1", "Hello World!"),
     tag("div", "Welcome!"),
@@ -39,6 +50,6 @@ const router = {
       tag("a", "home").$att("href", "#/")
     )
   )
-}
+})
 
-entry.appendChild(router["/about"]);
+entry.appendChild(r);
