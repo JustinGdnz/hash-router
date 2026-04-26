@@ -31,17 +31,19 @@ function router(routes) {
     if (!location)
       location = "/";
 
-    base.replaceChildren(routes[location]);
+    base.replaceChildren(routes[location]());
   }
 
   redirect();
   window.addEventListener("hashchange", redirect);
+
+  base.update = redirect;
   return base;
 }
 
 let count = 0;
 const r = router({
-  "/": tag("div",
+  "/": () => tag("div",
     tag("h1", "Hello World!"),
     tag("div", "Welcome!"),
     tag("div",
@@ -51,17 +53,18 @@ const r = router({
       tag("a", "secret").$att("href", "#/secret")
     )
   ),
-  "/about": tag("div",
+  "/about": () => tag("div",
     tag("h1", "About"),
     tag("div", "UrMom: " + count),
     tag("button", "add").$onclick(() => {
       count++;
+      r.update();
     }),
     tag("div",
       tag("a", "home").$att("href", "#/")
     )
   ),
-  "/secret": tag("div",
+  "/secret": () => tag("div",
     tag("h1", "You found a secret!"),
     tag("div", "You must keep it a secret tho"),
     tag("button", "click me for the secret").$onclick(() => {
