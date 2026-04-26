@@ -39,7 +39,7 @@ function router(routes) {
   return base;
 }
 
-
+let count = 0;
 const r = router({
   "/": tag("div",
     tag("h1", "Hello World!"),
@@ -53,7 +53,10 @@ const r = router({
   ),
   "/about": tag("div",
     tag("h1", "About"),
-    tag("div", "UrMom"),
+    tag("div", "UrMom: " + count),
+    tag("button", "add").$onclick(() => {
+      count++;
+    }),
     tag("div",
       tag("a", "home").$att("href", "#/")
     )
