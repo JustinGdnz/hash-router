@@ -9,6 +9,11 @@ function tag(name, ...children) {
     }
   }
 
+  element.$att = function (name, value) {
+    this.setAttribute(name, value);
+    return this;
+  }
+
   return element;
 }
 
@@ -17,7 +22,7 @@ const router = {
     tag("h1", "Hello World!"),
     tag("div", "Welcome!"),
     tag("div",
-      tag("a", "click me")
+      tag("a", "click me").$att("href", "#/about")
     )
   ),
   "/about": tag("div",
